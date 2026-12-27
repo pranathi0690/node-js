@@ -1,0 +1,71 @@
+Day 01 — Introduction to Node.js
+1. What is Node.js?
+Node.js is a JavaScript runtime environment that allows us to execute JavaScript outside the browser.
+It provides built-in modules and supports modular development, allowing us to organise code into reusable files.
+2. Running a Node.js file
+We can execute a JavaScript file using the terminal command:
+node script.js
+Here, `script.js` is the file we want Node.js to execute.
+ 3. Modules in Node.js
+Modules help us divide our application into smaller, reusable files.
+Node.js supports the CommonJS module system.
+Exporting a module
+
+We use `module.exports` to make functions, objects, or values available to other files.
+javascript
+function add(a, b) {
+    return a + b;
+}
+module.exports = add;
+Importing a module
+We use `require()` to import a CommonJS module.
+javascript
+const add = require("./math");
+```
+ Understanding the path
+
+- `./` refers to the current file's directory.
+- `../` refers to the parent directory.
+- Built-in Node.js modules and installed packages can generally be imported without `./`.
+4. Arrow functions
+Arrow functions provide a shorter syntax for writing functions.
+javascript
+const add = (a, b) => a + b;
+```Arrow functions can be exported just like regular functions.
+5. Important distinction
+
+- `module.exports` → exports a value.
+- `require()` → imports a value.
+- `./` → specifies a relative path to a local module.
+Day 01 takeaway
+Node.js allows JavaScript to run outside the browser, and its module system helps us organise and reuse code across files.
+
+
+
+
+File handling 
+so to handle files 
+we import it using the
+const fs=require('fs')
+there is no ./ because its a built in file and not user made
+we have majorly 2 different types of file handle
+1.sync 2.async
+for eg : fs.writeSync it takes 2 arg which is fs.writeFileSync("./test.txt","Hey World"); where test.txt is the output file where you see the op hey world 
+and hey world is what you wanna print
+same with read file and two 2 arguments same like write sync
+for eg : fs.readSync("./test.txt","utf-8");
+but the writeFileSync and readFileSync
+returns the object which need to be stored in variable and then get printed 
+and the most imp thing in these async is we have 3 arg where the 3 arg is the callback function in form of arrow function where if there is an error it prints 
+error if not it returns the result.
+for eg : fs.readFileSync("./test.txt","utf-8",(err,result)=>{
+    if(err){
+        console.log("Error")
+    }
+    else{
+        console.log(result);
+    }
+})
+now to append and keep on adding data we have fs.append and fs.appendFileSync and we have mkdir to create directory and if we wanna delete a file we have unlink to delete it
+This is all comes under blocking and non blocking which is the core Node js architecture.
+
