@@ -69,3 +69,25 @@ for eg : fs.readFileSync("./test.txt","utf-8",(err,result)=>{
 now to append and keep on adding data we have fs.append and fs.appendFileSync and we have mkdir to create directory and if we wanna delete a file we have unlink to delete it
 This is all comes under blocking and non blocking which is the core Node js architecture.
 
+
+Lecture 3: NodeJs Architecture
+Basically the Node js contains two types of operations
+Blocking(synchronous)and Non Blocking(asynchrounous)
+so the whole architecture looks 
+like the client sends a request to the server(node js)
+now the server contains the event queue and event loop
+the queue follows the FIFO operation and loop checks whether there are any new requests
+and if there any non blocking(async) request it tries for the answer and sends the answer to the 
+client
+but if it is a blocking (synchronous) operation then we enter into the thread pool
+thread pool is basically where we have threads and each thread is a worker
+and performs the prescribed task and does it 
+DEFAULT THREADS LIMIT =4 
+but if it exceeds the limit then we have to wait until the worker gets into idle state
+so thats the major diff btw eg : readFile and readFile where readFile is a non blocking operation
+which is asynchrounous and readFileSync is a synchronous operation and waits for the operation to complete.
+to know how many threads you have in your laptop is
+console.log(os.cpus().length);
+const op=require('os');
+console.log(op.cpus().length);
+always prefer non blocking which is asynchrounous operations only in real world
