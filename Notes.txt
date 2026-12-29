@@ -91,3 +91,27 @@ console.log(os.cpus().length);
 const op=require('os');
 console.log(op.cpus().length);
 always prefer non blocking which is asynchrounous operations only in real world
+
+
+HTTP SERVER 
+to create a basic server without any express.js so then we use the http module
+we import it using the require and then we create a server using 
+http.createServer((req,res)=>{
+    res.send("My Server Created");
+})
+so basically here you see the req and res so req from the client and res to the client
+res.send sends the server response to the client
+and to run on the server using the port number 
+we use the myServer.listen(8000,console.log("Server Created"));
+so our server page has the port number 8000;
+to see the urls you have opened you can use req.urls
+req.headers give the whole metadata information of which url you have used and to
+see the ip address you can you console.log(req.socket.remoteAddress) to get the whole metadata
+and you can create log in the way
+const myServer=http.createServer((req,res)=>{
+    const log=`${Date.now()}: ${req.url}New Req Recieved`;
+    fs.appendFile("log.txt",log,(err,data)=>{
+     res.end("Your Server is here");
+    })
+})
+so alwwayssss USE NON BLOCKING (AYSNC) OPERATIONS IN THE LOG FUNCTIONS.
