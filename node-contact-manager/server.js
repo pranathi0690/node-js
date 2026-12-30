@@ -9,14 +9,33 @@ const myServer=http.createServer((req,res)=>{
         res.end("Welcome to Mini Contact Manager");
     }
     else if(req.url==='/contacts' && req.method==='POST'){
-        let body=" ";
+        let body="";
         req.on('data',(chunk)=>{
             body=body+chunk;
         })
         req.on('end',()=>{
             const contact=JSON.parse(body);
+            fs.readFile("./contacts.json","utf-8",(err,data)=>{
+                if(err){
+                    res.statusCode=500;
+                    res.end("Error reading contacts");
+                    return;
+                }
+                const contacts=JSON.parse(data);
+                contacts.push(contact);
+                const updatedContacts=JSON.stringify(contacts,null,2);
+                fs.writeFile('./contacts.json',updatedContacts,(err)=>{
+                    if(err){
+                        res.statusCode=500;
+                        res.end("Error saving contact");
+                        return;
+                    }
+                })
+                console.log(contacts);
+                res.end("Contact added");
+            })
             console.log(contact);
-            res.end("Contact Receieved");
+            res.end("Contact Received");
         })
     }
     else if(req.url==='/about'){
