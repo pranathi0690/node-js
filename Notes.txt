@@ -115,3 +115,29 @@ const myServer=http.createServer((req,res)=>{
     })
 })
 so alwwayssss USE NON BLOCKING (AYSNC) OPERATIONS IN THE LOG FUNCTIONS.
+
+
+
+URL :
+USER FRIENDLY NAME OF ACTUAL IP address
+/ - path
+Query parameters : ? after this is a query parameters
+protocols are the http and https
+
+HTTP METHODS:
+GET : GET DATA FROM SERVER
+POST : SENDING DATA TO SERVER AND MUTATE(ENTER INTO THE DB)
+EG : HTML FORMS
+LIKE CREATE ACCOUNTS SIGN UP
+PUT : FILE UPLOADING. TO PUT ON SERVER
+PATCH : CHANGE THE DATA IN THE DB ( EXISISTING DATA)
+DELETE : DELETE DATA
+
+
+
+
+EXPRESS.JS WHY ARE WE GONNA USE IT?
+to handle multiple modules we need to keep on importing and the code in pure node js is becoming completely
+confusing even just to write a basic server creation code and ofc its non blocking and blocking operations are useful
+but handling from scratch is difficult so this is where the express.js comes into the picture.
+To install express - npm install express or npm i express
