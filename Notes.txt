@@ -84,7 +84,7 @@ thread pool is basically where we have threads and each thread is a worker
 and performs the prescribed task and does it 
 DEFAULT THREADS LIMIT =4 
 but if it exceeds the limit then we have to wait until the worker gets into idle state
-so thats the major diff btw eg : readFile and readFile where readFile is a non blocking operation
+so thats the major diff btw eg : readFile and readFileSync where readFile is a non blocking operation
 which is asynchrounous and readFileSync is a synchronous operation and waits for the operation to complete.
 to know how many threads you have in your laptop is
 console.log(os.cpus().length);
@@ -141,3 +141,27 @@ to handle multiple modules we need to keep on importing and the code in pure nod
 confusing even just to write a basic server creation code and ofc its non blocking and blocking operations are useful
 but handling from scratch is difficult so this is where the express.js comes into the picture.
 To install express - npm install express or npm i express
+EXPRESS HAS A BUILT IN URL AND HTTP MODULE SO WE NEED TO IMPORT THE MODULE USING REQUIRE.
+
+
+
+Versioning of Node js
+Version "express": "^5.3.0"
+first part 5
+second 3
+third 0
+3rd part(Last Part) - minor fixes(optional update)
+2nd part()-> 3 - recommended bug fix (security fix)
+change log file or history in github shows the bug they have fixed and recommended update of the Version
+1st part()->5 (major update and must)
+breaking update : it means if you are starting a new project then 
+completely go with the new update but if you are updating 
+on already existing project then the code might breaking
+what does ^ mean in the "^5.3.0"
+it means you can change any number in the version except the number 5
+because its a major change you can go
+with 5.3.0 < 6.0.0 till then we can update 
+what does ~ mean?
+it means we cant update the recommended (2nd number) must NOT BE CHANGED.
+only minor fixes can be CHANGED
+     
